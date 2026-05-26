@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0d0d14;
+    color: #f0ede6;
+    min-height: 100vh;
+  }
+
+  .infografia {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 0 48px 0;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1a0a2e 0%, #12091f 60%, #0d0d14 100%);
+    padding: 36px 40px 28px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 2px solid #6c3fc5;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #6c3fc540 0%, transparent 70%);
+    top: -80px; right: -60px;
+  }
+  .header-badge {
+    display: inline-block;
+    background: #6c3fc5;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 6vw, 64px);
+    letter-spacing: 2px;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .header h1 span { color: #c084fc; }
+  .header-sub {
+    font-size: 14px;
+    color: #a89bc0;
+    max-width: 520px;
+  }
+  .db-icon {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 90px; height: 90px;
+    opacity: 0.2;
+  }
+
+  /* NAV TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    padding: 16px 40px 0;
+    background: #0d0d14;
+    border-bottom: 1px solid #2a1f4a;
+  }
+  .tab {
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    color: #7c6b9e;
+    border: 1px solid transparent;
+    border-bottom: none;
+    transition: all 0.2s;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab.active {
+    background: #1c1230;
+    color: #c084fc;
+    border-color: #2a1f4a;
+  }
+  .tab:hover:not(.active) { color: #a78cc0; }
+
+  /* CONTENT */
+  .content {
+    padding: 32px 40px;
+  }
+  .panel { display: none; animation: fadeIn 0.3s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SECTION TITLE */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .section-title .icon-circle {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .section-title h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 1px;
+    color: #fff;
+  }
+
+  /* CAUSAS */
+  .causas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .causa-card {
+    background: #15102a;
+    border: 1px solid #2a1f4a;
+    border-radius: 12px;
+    padding: 20px 18px;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .causa-card:hover { border-color: #6c3fc5; transform: translateY(-2px); }
+  .causa-card .emoji { font-size: 28px; margin-bottom: 10px; display: block; }
+  .causa-card h3 { font-size: 14px; font-weight: 700; color: #c084fc; margin-bottom: 6px; }
+  .causa-card p { font-size: 12px; color: #8a7aaa; line-height: 1.5; }
+
+  .db-scale {
+    background: #15102a;
+    border: 1px solid #2a1f4a;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 20px;
+  }
+  .db-scale h3 { font-size: 13px; font-weight: 700; color: #c084fc; margin-bottom: 16px; letter-spacing: 1px; text-transform: uppercase; }
+  .scale-bar { display: flex; flex-direction: column; gap: 8px; }
+  .scale-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+  }
+  .scale-item .label { width: 100px; color: #a89bc0; text-align: right; flex-shrink: 0; }
+  .scale-item .bar-wrap { flex: 1; height: 22px; background: #0d0d14; border-radius: 6px; overflow: hidden; }
+  .scale-item .bar {
+    height: 100%;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .scale-item .db-val { width: 50px; text-align: right; color: #7c6b9e; font-size: 11px; flex-shrink: 0; }
+
+  /* CONSECUENCIAS */
+  .consec-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .consec-card {
+    background: #15102a;
+    border-radius: 12px;
+    padding: 20px;
+    border-left: 3px solid;
+    border-top: 1px solid #2a1f4a;
+    border-right: 1px solid #2a1f4a;
+    border-bottom: 1px solid #2a1f4a;
+  }
+  .consec-card.auditiva { border-left-color: #e24b4a; }
+  .consec-card.psico { border-left-color: #ef9f27; }
+  .consec-card.cardio { border-left-color: #3b8bd4; }
+  .consec-card.laboral { border-left-color: #1d9e75; }
+  .consec-card h3 { font-size: 13px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .consec-card.auditiva h3 { color: #f09595; }
+  .consec-card.psico h3 { color: #fac775; }
+  .consec-card.cardio h3 { color: #85b7eb; }
+  .consec-card.laboral h3 { color: #5dcaa5; }
+  .consec-card ul { list-style: none; padding: 0; }
+  .consec-card ul li {
+    font-size: 12px;
+    color: #8a7aaa;
+    padding: 4px 0 4px 16px;
+    position: relative;
+    line-height: 1.4;
+    border-bottom: 1px solid #1f1838;
+  }
+  .consec-card ul li:last-child { border-bottom: none; }
+  .consec-card ul li::before { content: '→'; position: absolute; left: 0; font-size: 10px; }
+
+  /* EXPOSICIÓN VISUAL */
+  .exposicion-visual {
+    background: #15102a;
+    border: 1px solid #2a1f4a;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .exposicion-visual h3 { font-size: 13px; color: #c084fc; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+  .exp-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .exp-label { font-size: 12px; color: #a89bc0; width: 130px; flex-shrink: 0; }
+  .exp-track { flex: 1; height: 16px; background: #0d0d14; border-radius: 20px; overflow: hidden; }
+  .exp-fill { height: 100%; border-radius: 20px; }
+  .exp-val { font-size: 11px; font-weight: 700; color: #c084fc; width: 60px; text-align: right; flex-shrink: 0; }
+
+  /* PREVENCIÓN */
+  .prev-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .prev-card {
+    background: #15102a;
+    border: 1px solid #2a1f4a;
+    border-radius: 12px;
+    padding: 20px 16px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .prev-card:hover { border-color: #1d9e75; transform: translateY(-2px); }
+  .prev-card .bigicon { font-size: 32px; margin-bottom: 8px; }
+  .prev-card h3 { font-size: 13px; font-weight: 700; color: #5dcaa5; margin-bottom: 6px; }
+  .prev-card p { font-size: 11px; color: #7c6b9e; line-height: 1.5; }
+
+  .jerarquia {
+    background: #15102a;
+    border: 1px solid #2a1f4a;
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .jerarquia h3 { font-size: 13px; color: #5dcaa5; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+  .jerarquia-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid #1f1838;
+  }
+  .jerarquia-item:last-child { border-bottom: none; }
+  .j-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .j-num.e1 { background: #501313; color: #f09595; }
+  .j-num.e2 { background: #412402; color: #fac775; }
+  .j-num.e3 { background: #042c53; color: #85b7eb; }
+  .j-num.e4 { background: #04342c; color: #5dcaa5; }
+  .j-num.e5 { background: #26215c; color: #c084fc; }
+  .j-text h4 { font-size: 13px; font-weight: 700; color: #f0ede6; margin-bottom: 2px; }
+  .j-text p { font-size: 11px; color: #7c6b9e; line-height: 1.4; }
+
+  /* RECOMENDACIONES */
+  .rec-list { display: flex; flex-direction: column; gap: 14px; }
+  .rec-item {
+    display: flex;
+    gap: 16px;
+    background: #15102a;
+    border: 1px solid #2a1f4a;
+    border-radius: 12px;
+    padding: 18px 20px;
+    align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+  .rec-item:hover { border-color: #6c3fc5; }
+  .rec-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    line-height: 1;
+    color: #2a1f4a;
+    flex-shrink: 0;
+    width: 36px;
+    text-align: center;
+  }
+  .rec-body h3 { font-size: 14px; font-weight: 700; color: #c084fc; margin-bottom: 4px; }
+  .rec-body p { font-size: 12px; color: #8a7aaa; line-height: 1.6; }
+  .rec-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-top: 6px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .tag-trabajo { background: #04342c; color: #5dcaa5; }
+  .tag-personal { background: #26215c; color: #c084fc; }
+  .tag-legal { background: #412402; color: #fac775; }
+
+  /* FOOTER */
+  .footer-banner {
+    background: #15102a;
+    border: 1px solid #2a1f4a;
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .footer-icon { font-size: 28px; }
+  .footer-text h3 { font-size: 14px; font-weight: 700; color: #c084fc; margin-bottom: 2px; }
+  .footer-text p { font-size: 12px; color: #7c6b9e; line-height: 1.4; }
+
+  @media (max-width: 600px) {
+    .causas-grid { grid-template-columns: 1fr 1fr; }
+    .consec-cols { grid-template-columns: 1fr; }
+    .prev-grid { grid-template-columns: 1fr; }
+    .tabs { flex-wrap: wrap; }
+    .content { padding: 24px 20px; }
+    .header { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="infografia">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-badge">Salud Ocupacional · Riesgo Físico</div>
+    <h1>RIESGO POR <span>RUIDO</span></h1>
+    <div class="header-sub">Impacto auditivo, psicológico y productivo del ruido en ambientes laborales y cotidianos</div>
+    <svg class="db-icon" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="45" cy="45" rx="38" ry="38" stroke="white" stroke-width="2"/>
+      <path d="M45 15 Q70 45 45 75 Q20 45 45 15Z" stroke="white" stroke-width="1.5" fill="none"/>
+      <circle cx="45" cy="45" r="8" stroke="white" stroke-width="2"/>
+      <line x1="7" y1="45" x2="83" y2="45" stroke="white" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="showPanel('causas', this)">
+      <i class="ti ti-speakerphone" aria-hidden="true"></i> Causas
+    </button>
+    <button class="tab" onclick="showPanel('consecuencias', this)">
+      <i class="ti ti-heart-broken" aria-hidden="true"></i> Consecuencias
+    </button>
+    <button class="tab" onclick="showPanel('prevencion', this)">
+      <i class="ti ti-shield-check" aria-hidden="true"></i> Prevención
+    </button>
+    <button class="tab" onclick="showPanel('recomendaciones', this)">
+      <i class="ti ti-clipboard-list" aria-hidden="true"></i> Recomendaciones
+    </button>
+  </div>
+
+  <!-- CONTENIDO -->
+  <div class="content">
+
+    <!-- PANEL: CAUSAS -->
+    <div class="panel active" id="panel-causas">
+      <div class="section-title">
+        <div class="icon-circle" style="background:#26215c;">🔊</div>
+        <h2>¿QUÉ OCASIONA EL RIESGO?</h2>
+      </div>
+
+      <div class="causas-grid">
+        <div class="causa-card">
+          <span class="emoji">🏭</span>
+          <h3>Maquinaria industrial</h3>
+          <p>Prensas, compresores, tornos, taladros y equipos de fabricación generan ruido continuo e impulsivo.</p>
+        </div>
+        <div class="causa-card">
+          <span class="emoji">🚧</span>
+          <h3>Construcción</h3>
+          <p>Martillos neumáticos, excavadoras y sierras eléctricas producen picos de ruido superiores a 100 dB.</p>
+        </div>
+        <div class="causa-card">
+          <span class="emoji">🎵</span>
+          <h3>Entretenimiento</h3>
+          <p>Conciertos, discotecas y auriculares a alto volumen exponen al oído a niveles peligrosos.</p>
+        </div>
+        <div class="causa-card">
+          <span class="emoji">🚗</span>
+          <h3>Tráfico vehicular</h3>
+          <p>El ruido urbano constante de autos, motos y transporte público es una fuente permanente de estrés auditivo.</p>
+        </div>
+        <div class="causa-card">
+          <span class="emoji">✈️</span>
+          <h3>Aviación y transporte</h3>
+          <p>Trabajadores aeroportuarios y conductores de vehículos pesados están expuestos a ruido de alta intensidad.</p>
+        </div>
+        <div class="causa-card">
+          <span class="emoji">🔧</span>
+          <h3>Talleres y oficios</h3>
+          <p>Soldaduras, amoladoras y equipos de carpintería concentran niveles dañinos en espacios reducidos.</p>
+        </div>
+      </div>
+
+      <div class="db-scale">
+        <h3>Escala de decibeles — niveles de referencia</h3>
+        <div class="scale-bar">
+          <div class="scale-item">
+            <div class="label">Conversación</div>
+            <div class="bar-wrap"><div class="bar" style="width:55%;background:#1d9e75;">Seguro</div></div>
+            <div class="db-val">55 dB</div>
+          </div>
+          <div class="scale-item">
+            <div class="label">Oficina concurrida</div>
+            <div class="bar-wrap"><div class="bar" style="width:65%;background:#3b8bd4;">Aceptable</div></div>
+            <div class="db-val">65 dB</div>
+          </div>
+          <div class="scale-item">
+            <div class="label">Tráfico intenso</div>
+            <div class="bar-wrap"><div class="bar" style="width:75%;background:#ef9f27;">Moderado</div></div>
+            <div class="db-val">75 dB</div>
+          </div>
+          <div class="scale-item">
+            <div class="label">Umbral legal (8h)</div>
+            <div class="bar-wrap"><div class="bar" style="width:85%;background:#d85a30;">⚠ Límite</div></div>
+            <div class="db-val">85 dB</div>
+          </div>
+          <div class="scale-item">
+            <div class="label">Maquinaria pesada</div>
+            <div class="bar-wrap"><div class="bar" style="width:92%;background:#a32d2d;">Peligroso</div></div>
+            <div class="db-val">95 dB</div>
+          </div>
+          <div class="scale-item">
+            <div class="label">Martillo neumático</div>
+            <div class="bar-wrap"><div class="bar" style="width:100%;background:#791f1f;">CRÍTICO</div></div>
+            <div class="db-val">110 dB</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: CONSECUENCIAS -->
+    <div class="panel" id="panel-consecuencias">
+      <div class="section-title">
+        <div class="icon-circle" style="background:#501313;">⚠️</div>
+        <h2>CONSECUENCIAS Y AFECTACIONES</h2>
+      </div>
+
+      <div class="exposicion-visual">
+        <h3>Riesgo según nivel de exposición diaria</h3>
+        <div class="exp-row">
+          <div class="exp-label">Menos de 70 dB</div>
+          <div class="exp-track"><div class="exp-fill" style="width:15%;background:#1d9e75;"></div></div>
+          <div class="exp-val">Sin daño</div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-label">70 – 80 dB</div>
+          <div class="exp-track"><div class="exp-fill" style="width:40%;background:#ef9f27;"></div></div>
+          <div class="exp-val">Estrés leve</div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-label">80 – 85 dB</div>
+          <div class="exp-track"><div class="exp-fill" style="width:62%;background:#d85a30;"></div></div>
+          <div class="exp-val">Moderado</div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-label">85 – 90 dB</div>
+          <div class="exp-track"><div class="exp-fill" style="width:78%;background:#a32d2d;"></div></div>
+          <div class="exp-val">Alto riesgo</div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-label">Más de 90 dB</div>
+          <div class="exp-track"><div class="exp-fill" style="width:100%;background:#501313;"></div></div>
+          <div class="exp-val">Daño seguro</div>
+        </div>
+      </div>
+
+      <div class="consec-cols">
+        <div class="consec-card auditiva">
+          <h3>🦻 Daño Auditivo</h3>
+          <ul>
+            <li>Hipoacusia inducida por ruido (NIHL)</li>
+            <li>Tinnitus (zumbido permanente)</li>
+            <li>Pérdida progresiva e irreversible</li>
+            <li>Dificultad para entender conversaciones</li>
+          </ul>
+        </div>
+        <div class="consec-card psico">
+          <h3>🧠 Efectos Psicológicos</h3>
+          <ul>
+            <li>Estrés crónico y ansiedad</li>
+            <li>Irritabilidad y cambios de humor</li>
+            <li>Trastornos del sueño</li>
+            <li>Fatiga mental acumulada</li>
+          </ul>
+        </div>
+        <div class="consec-card cardio">
+          <h3>❤️ Sistema Cardiovascular</h3>
+          <ul>
+            <li>Aumento de presión arterial</li>
+            <li>Taquicardia y vasoconstricción</li>
+            <li>Mayor riesgo de infarto (exposición crónica)</li>
+            <li>Liberación de cortisol elevada</li>
+          </ul>
+        </div>
+        <div class="consec-card laboral">
+          <h3>💼 Impacto Laboral</h3>
+          <ul>
+            <li>Reducción de concentración y productividad</li>
+            <li>Mayor tasa de errores y accidentes</li>
+            <li>Dificultad de comunicación entre trabajadores</li>
+            <li>Ausentismo y enfermedades laborales</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: PREVENCIÓN -->
+    <div class="panel" id="panel-prevencion">
+      <div class="section-title">
+        <div class="icon-circle" style="background:#04342c;">🛡️</div>
+        <h2>MEDIDAS DE PREVENCIÓN Y MITIGACIÓN</h2>
+      </div>
+
+      <div class="prev-grid">
+        <div class="prev-card">
+          <div class="bigicon">📏</div>
+          <h3>Medición periódica</h3>
+          <p>Realizar audiometrías y dosimetrías laborales con periodicidad mínima anual en zonas de riesgo.</p>
+        </div>
+        <div class="prev-card">
+          <div class="bigicon">🚧</div>
+          <h3>Barreras acústicas</h3>
+          <p>Instalar paneles fonoabsorbentes, cabinas insonorizadas y encierros alrededor de fuentes de ruido.</p>
+        </div>
+        <div class="prev-card">
+          <div class="bigicon">⚙️</div>
+          <h3>Mantenimiento</h3>
+          <p>Mantener la maquinaria lubricada y en buen estado reduce significativamente las emisiones de ruido.</p>
+        </div>
+        <div class="prev-card">
+          <div class="bigicon">🔄</div>
+          <h3>Rotación de turnos</h3>
+          <p>Limitar el tiempo de exposición rotando al personal y garantizando períodos de descanso auditivo.</p>
+        </div>
+        <div class="prev-card">
+          <div class="bigicon">🏗️</div>
+          <h3>Diseño del espacio</h3>
+          <p>Separar áreas de alta emisión sonora y diseñar los flujos de trabajo para minimizar la exposición colectiva.</p>
+        </div>
+        <div class="prev-card">
+          <div class="bigicon">📋</div>
+          <h3>Programa de vigilancia</h3>
+          <p>Implementar un programa de conservación de la audición (PCA) según normativa Resolución 8321 y GTC 45.</p>
+        </div>
+      </div>
+
+      <div class="jerarquia">
+        <h3>Jerarquía de controles (NIOSH)</h3>
+        <div class="jerarquia-item">
+          <div class="j-num e1">1</div>
+          <div class="j-text">
+            <h4>Eliminación</h4>
+            <p>Suprimir la fuente de ruido: reemplazar procesos ruidosos por tecnología silenciosa.</p>
+          </div>
+        </div>
+        <div class="jerarquia-item">
+          <div class="j-num e2">2</div>
+          <div class="j-text">
+            <h4>Sustitución</h4>
+            <p>Cambiar maquinaria o materiales que generan menos ruido (ej. engranajes plásticos vs metálicos).</p>
+          </div>
+        </div>
+        <div class="jerarquia-item">
+          <div class="j-num e3">3</div>
+          <div class="j-text">
+            <h4>Controles de ingeniería</h4>
+            <p>Encierros acústicos, amortiguadores de vibración, silenciadores y aislamiento de maquinaria.</p>
+          </div>
+        </div>
+        <div class="jerarquia-item">
+          <div class="j-num e4">4</div>
+          <div class="j-text">
+            <h4>Controles administrativos</h4>
+            <p>Rotación de personal, señalización de zonas ruidosas, capacitación y gestión de tiempos de exposición.</p>
+          </div>
+        </div>
+        <div class="jerarquia-item">
+          <div class="j-num e5">5</div>
+          <div class="j-text">
+            <h4>Elementos de Protección Personal (EPP)</h4>
+            <p>Uso de tapones (SNR 25–35 dB) o orejeras industriales como última línea de defensa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: RECOMENDACIONES -->
+    <div class="panel" id="panel-recomendaciones">
+      <div class="section-title">
+        <div class="icon-circle" style="background:#1a0a2e;">💡</div>
+        <h2>RECOMENDACIONES CLAVE</h2>
+      </div>
+
+      <div class="rec-list">
+        <div class="rec-item">
+          <div class="rec-num">01</div>
+          <div class="rec-body">
+            <h3>Usar siempre protección auditiva en zonas de ruido ≥ 85 dB</h3>
+            <p>Los tapones auditivos deben tener NRR certificado y adaptarse correctamente al canal auditivo. No basta con tenerlos — deben usarse bien y de forma constante durante toda la jornada en áreas ruidosas.</p>
+            <span class="rec-tag tag-trabajo">Entorno laboral</span>
+          </div>
+        </div>
+        <div class="rec-item">
+          <div class="rec-num">02</div>
+          <div class="rec-body">
+            <h3>Mantener el volumen de auriculares por debajo del 60%</h3>
+            <p>La regla 60/60: no escuchar música a más del 60% del volumen máximo por más de 60 minutos seguidos. Usar auriculares con cancelación de ruido permite escuchar a menor volumen sin perder calidad.</p>
+            <span class="rec-tag tag-personal">Personal</span>
+          </div>
+        </div>
+        <div class="rec-item">
+          <div class="rec-num">03</div>
+          <div class="rec-body">
+            <h3>Reportar síntomas auditivos de inmediato</h3>
+            <p>El tinnitus, sensación de oídos tapados o dificultad para entender palabras después de una jornada son señales de alerta. Consultar medicina del trabajo antes de que el daño sea permanente.</p>
+            <span class="rec-tag tag-trabajo">Entorno laboral</span>
+          </div>
+        </div>
+        <div class="rec-item">
+          <div class="rec-num">04</div>
+          <div class="rec-body">
+            <h3>Exigir audiometría anual al empleador</h3>
+            <p>En Colombia, la Resolución 8321 de 1983 y el Decreto 1477 de 2014 obligan a los empleadores a realizar vigilancia médica a los trabajadores expuestos a ruido ocupacional. Es un derecho del trabajador.</p>
+            <span class="rec-tag tag-legal">Normativo</span>
+          </div>
+        </div>
+        <div class="rec-item">
+          <div class="rec-num">05</div>
+          <div class="rec-body">
+            <h3>Respetar los períodos de descanso auditivo</h3>
+            <p>Después de 2 horas de exposición continua a ruido elevado, el sistema auditivo necesita al menos 15–20 minutos de recuperación. Alejarse de la fuente, incluso brevemente, reduce el riesgo acumulado.</p>
+            <span class="rec-tag tag-personal">Personal</span>
+          </div>
+        </div>
+        <div class="rec-item">
+          <div class="rec-num">06</div>
+          <div class="rec-body">
+            <h3>Señalizar y delimitar zonas de riesgo acústico</h3>
+            <p>Las áreas con ruido ≥ 85 dB deben estar señalizadas con pictogramas de uso obligatorio de EPP auditivo. Esta demarcación previene exposiciones accidentales de personal visitante o de otras áreas.</p>
+            <span class="rec-tag tag-trabajo">Entorno laboral</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-banner">
+        <div class="footer-icon">🇨🇴</div>
+        <div class="footer-text">
+          <h3>Marco normativo en Colombia</h3>
+          <p>Resolución 8321/1983 · Decreto 1477/2014 · GTC-45 · NTC-ISO 9612 · Resolución 0312/2019 (SG-SST)</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end content -->
+</div><!-- end infografia -->
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+<script>
+function showPanel(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
